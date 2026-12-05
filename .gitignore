@@ -1,4 +1,5 @@
-/.python-cache/
-/.vscode/
+/kinostat/
 /letterboxd-gingerflaneur-2026-12-03-05-08-utc/
-/.movies_rec_system/.venv/
+rated_movies.csv
+__pycache__/
+/movies_rec_system/.venv/

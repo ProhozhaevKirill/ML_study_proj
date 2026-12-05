@@ -51,10 +51,10 @@ class AttributeSamestMoviesDesription:
             return 0
         return len(a & b) / len(a | b)
 
-descr1 = "Мальчик-сирота Гарри Поттер узнаёт о своих магических способностях, поступает в школу волшебства Хогвартс, находит настоящих друзей и противостоит тёмному магу, стремящемуся завладеть философским камнем."
-descr2 = "Одиннадцатилетний Гарри открывает для себя мир магии, знакомится с Роном и Гермионой, изучает волшебство и пытается помешать возвращению Волан-де-Морта, охотящегося за источником бессмертия."
-obj = AttributeSamestMoviesDesription(descr1, descr2)
-myOwn = obj.jakkar_metrics()
-print(myOwn)
-embedding = obj.embeddings()
-print(embedding)
+# descr1 = "A young orphan discovers his magical abilities, attends Hogwarts School of Witchcraft and Wizardry, makes new friends, and confronts a dark wizard seeking immortality."
+# descr2 = "An abandoned boy enters a secret world of sorcery, studies supernatural arts at a mysterious academy, forms close friendships, and battles an evil force pursuing eternal life."
+# obj = AttributeSamestMoviesDesription(descr1, descr2)
+# myOwn = obj.jakkar_metrics()
+# print(myOwn)
+# embedding = obj.embeddings()
+# print(embedding)
