@@ -2,7 +2,7 @@ import numpy as np
 import pymorphy3
 from sentence_transformers import SentenceTransformer, util
 
-# Хуйня достает меру схожести описаний фильмов с помощью эмбеддингов и метрики Жакара
+# Хуйня достает меру схожести описаний фильмов / режжесеров / актеров / cтран по метрик Жакара
 class AttributeSamestMoviesDesription:
     def __init__(self, description1, description2):
         self.descr1 = description1
@@ -17,6 +17,25 @@ class AttributeSamestMoviesDesription:
             all_lemm = np.append(all_lemm, f_tag.normal_form)
         return all_lemm
 
+    def normalization_str(self, a):
+        punctuation_marks = np.array(['.',',','!','?',';','"',"'"])
+        a = a.lower().strip()
+
+        for mark in punctuation_marks:
+            a = a.replace(mark, ' ') 
+
+        a = self.lemmatization(a)
+
+        return a
+
+    def jakkar_metrics(self):
+        # a = self.normalization_str(self.descr1)
+        # b = self.normalization_str(self.descr2)
+
+        if len(set(self.descr1) | set(self.descr2)) == 0:
+            return 0
+        return len(set(self.descr1) & set(self.descr2)) / len(set(self.descr1) | set(self.descr2))
+
     def embeddings(self):
 
         model = SentenceTransformer(
@@ -28,33 +47,3 @@ class AttributeSamestMoviesDesription:
 
         return score
 
-
-    def normalization_str(self, a):
-        punctuation_marks = np.array(['.',',','!','?',';','"',"'"])
-        a = a.lower().strip()
-
-        for mark in punctuation_marks:
-            a = a.replace(mark, ' ') 
-
-        a = a.split()
-        a = self.lemmatization(a)
-
-        return set(a)
-
-    def jakkar_metrics(self):
-        a = self.normalization_str(self.descr1)
-        b = self.normalization_str(self.descr2)
-
-        # print(a)
-        # print(b)
-        if len(a | b) == 0:
-            return 0
-        return len(a & b) / len(a | b)
-
-# descr1 = "A young orphan discovers his magical abilities, attends Hogwarts School of Witchcraft and Wizardry, makes new friends, and confronts a dark wizard seeking immortality."
-# descr2 = "An abandoned boy enters a secret world of sorcery, studies supernatural arts at a mysterious academy, forms close friendships, and battles an evil force pursuing eternal life."
-# obj = AttributeSamestMoviesDesription(descr1, descr2)
-# myOwn = obj.jakkar_metrics()
-# print(myOwn)
-# embedding = obj.embeddings()
-# print(embedding)

@@ -3,3 +3,5 @@
 rated_movies.csv
 __pycache__/
 /movies_rec_system/.venv/
+/.python-cache/
+/.vscode/
