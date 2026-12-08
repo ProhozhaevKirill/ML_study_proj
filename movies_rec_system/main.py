@@ -215,8 +215,10 @@ class KNN(metrics_errorFunc):
             for label in labels:
                 votes[label] = votes.get(label, 0) + 1
             self.predictions.append(max(votes, key=votes.get, default=None))
+
+        # print()
         
-        return distance_by_feature
+        return self.predictions
 
 
 
@@ -227,10 +229,26 @@ if __name__ == "__main__":
     X, Y = model_ver1.get_array_from_pd_df()
 
     x_train, x_test, y_train, y_test = model_ver1.get_train(X, Y)
+    
+    best_count_neibr = 0
+    count_neibr = 0 
+    for k in range(1, 11):
+        neibr = k
+        KNN_res = KNN(x_train, x_test, y_train, y_test, neibr)
+        pred = KNN_res.KNN_MyOwn()
 
-    # print(x_train)
+        acc = np.array([0 for i in range(10)])
+        for i in range(len(pred)):
+            exact = np.abs(pred[i] - y_train[i])
+            acc[int(exact)] += 1
+        print("Для ", i, "соседей получаем:")
+        print(acc)
 
-    neibr = 3
-    KNN_res = KNN(x_train, x_test, y_train, y_test, neibr)
-    KNN_res.KNN_MyOwn()
-    print(KNN_res.predictions)
+        best_i = acc[0]
+        
+        if best_i >= best_count_neibr:
+            best_count_neibr = best_i
+            count_neibr = k
+
+        print("'Лучшее по точным совпадениям' кол-во соседей: ", count_neibr)
+
