@@ -80,18 +80,23 @@ def build_movie_features(
             year = row["Year"].strip()
             tmdb_id = find_movie_id(title, year, request)
             details = {}
+            countries = []
             description = None
             if tmdb_id is not None:
                 path = f"/movie/{tmdb_id}"
                 details = request(
                     path, language="en-US", append_to_response="credits"
                 )
-                russian = request(path, language="ru-RU")
-                description = (
-                    (russian.get("overview") or "").strip()
-                    or (details.get("overview") or "").strip()
-                    or None
-                )
+                countries = [
+                    country["iso_3166_1"]
+                    for country in details.get("production_countries", [])
+                ]
+                english_overview = (details.get("overview") or "").strip()
+                description = english_overview or None
+                if "RU" in countries or not english_overview:
+                    russian = request(path, language="ru-RU")
+                    russian_overview = (russian.get("overview") or "").strip()
+                    description = russian_overview or description
 
             credits = details.get("credits", {})
             runtime = details.get("runtime")
@@ -104,10 +109,7 @@ def build_movie_features(
                     person["name"] for person in credits.get("crew", [])
                     if person["job"] == "Director"
                 ],
-                "countries": [
-                    country["iso_3166_1"]
-                    for country in details.get("production_countries", [])
-                ],
+                "countries": countries,
                 "main_actors": [
                     actor["name"] for actor in credits.get("cast", [])[:5]
                 ],
