@@ -1,7 +1,8 @@
-/kinostat/
-/letterboxd-gingerflaneur-2026-12-03-05-08-utc/
-rated_movies.csv
+.venv/
 __pycache__/
-/movies_rec_system/.venv/
-/.python-cache/
-/.vscode/
+.vscode/
+.ipynb_checkpoints/
+.env
+*.log
+*.7z
+/data/
